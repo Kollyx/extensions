@@ -1,0 +1,2 @@
+# extensions
+Kollyx editor extensions
