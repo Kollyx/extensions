@@ -25,7 +25,7 @@ if (Test-Path $SvgPath) {
 }
 
 # Copy extension payload into extension/
-foreach ($item in @("package.json", "README.md", "LICENSE", "language-configuration.json", "syntaxes", "snippets", "icons")) {
+foreach ($item in @("package.json", "extension.js", "README.md", "LICENSE", "language-configuration.json", "syntaxes", "snippets", "icons", "server")) {
     Copy-Item -Recurse -Force (Join-Path $VscodeDir $item) (Join-Path $ExtDir $item)
 }
 
@@ -34,6 +34,7 @@ $ContentTypes = @'
 <?xml version="1.0" encoding="utf-8"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension=".json" ContentType="application/json"/>
+  <Default Extension=".js" ContentType="application/javascript"/>
   <Default Extension=".md" ContentType="text/markdown"/>
   <Default Extension=".svg" ContentType="image/svg+xml"/>
   <Default Extension=".png" ContentType="image/png"/>

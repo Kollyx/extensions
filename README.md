@@ -1,6 +1,11 @@
-# Kollyx (`.klx`) Editor Syntax Highlighting
+# Kollyx (`.klx`) Editor Extensions & Language Server
 
-Official syntax highlighting, embedded LaTeX (`prelude`) injection, bracket matching, and code snippets for **VS Code** (and **Antigravity / Cursor / Windsurf**), **Zed**, and **JetBrains IDEs** (**RustRover / IntelliJ IDEA / CLion**).
+Official syntax highlighting, Language Server (`kollyx lsp`), embedded LaTeX (`prelude`) injection, bracket matching, and code snippets for **VS Code** (and **Antigravity / Cursor / Windsurf**), **Neovim**, **Zed**, and **JetBrains IDEs** (**RustRover / IntelliJ IDEA / CLion**).
+
+### Language Server (`kollyx lsp`) Features
+- **Macro Autocomplete**: Completes LaTeX macros from `import "pkg:..."` (e.g. `pkg:algebra`, `pkg:analysis`, `pkg:topology`, `pkg:category`, `pkg:number-theory`, `pkg:logic`, `pkg:prob`), local `import "./..."` files, and `prelude` blocks.
+- **Real-time Diagnostics**: Checks delimiter/block balance, missing semicolons, unresolved imports, undefined `prelude`/`sources`/`@formal` references, and `@formal` / `@verify` CAS rules.
+- **Theorem & CAS Hover**: Hover over `@formal` theorem bindings, `@verify` / `@check_eq` CAS checks (`identity`, `series` with live preview), macros, and scientific provider URIs (`arxiv:`, `doi:`, `oeis:`).
 
 ---
 

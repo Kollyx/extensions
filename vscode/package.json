@@ -2,18 +2,60 @@
   "name": "kollyx-lang",
   "displayName": "Kollyx (.klx) — Academic Build & Formal Verification",
   "description": "Syntax highlighting, embedded LaTeX injection, bracket matching, and snippets for Kollyx (.klx) declarative academic pipelines.",
-  "version": "0.1.0",
-  "publisher": "kollyx",
+  "version": "0.1.1",
+  "publisher": "yedawa",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kollyx/kollyx"
+  },
   "icon": "icons/kollyx-logo.png",
+  "main": "./extension.js",
   "engines": {
     "vscode": "^1.75.0"
   },
   "categories": [
     "Programming Languages",
+    "Linters",
     "Snippets"
   ],
   "contributes": {
+    "commands": [
+      {
+        "command": "kollyx.restartLsp",
+        "title": "Kollyx: Restart Language Server"
+      }
+    ],
+    "configuration": {
+      "title": "Kollyx",
+      "properties": {
+        "kollyx.lsp.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable the Kollyx Language Server (kollyx lsp) for macro autocomplete, real-time diagnostics, and theorem/CAS hover."
+        },
+        "kollyx.lsp.command": {
+          "type": "string",
+          "default": "kollyx",
+          "description": "Path or command for the Kollyx CLI executable."
+        },
+        "kollyx.lsp.args": {
+          "type": "array",
+          "default": [
+            "lsp"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Arguments passed to the Kollyx CLI to launch the Language Server."
+        },
+        "kollyx.lsp.useBundledFallback": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use the bundled Node.js Kollyx Language Server when the kollyx CLI is not found in PATH."
+        }
+      }
+    },
     "languages": [
       {
         "id": "kollyx",

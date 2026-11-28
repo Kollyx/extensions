@@ -17,6 +17,11 @@ Official language support for **Kollyx (`.klx`)**, a declarative academic build 
   - Full LaTeX syntax highlighting inside ```` ```tex ... ``` ```` `prelude` blocks.
 - **Custom `.klx` File Icons**:
   - Light and Dark vector icons (`icons/kollyx-dark.svg`, `icons/kollyx-light.svg`) for the File Explorer and editor tabs.
+- **Language Server (`kollyx lsp`)**:
+  - **Macro Autocomplete**: Completes LaTeX macros from `import "pkg:..."`, local imports, and `prelude` blocks.
+  - **Real-time Diagnostics**: Instant feedback on syntax, delimiters, imports, cross-references, `@formal` bindings, and `@verify` CAS checks.
+  - **Theorem & CAS Hover**: Rich Markdown hover cards for `@formal` theorem bindings, `@verify` CAS checks, imported macros, and `arxiv:`/`doi:`/`oeis:` references.
+  - Automatically uses `kollyx lsp` when `kollyx` is in `PATH`, with a zero-dependency bundled Node.js LSP fallback.
 - **Interactive Code Snippets**:
   - Type `paper`, `sources`, `@formal`, `@verify`, `slides`, or `exam` and press `Tab`.
 
