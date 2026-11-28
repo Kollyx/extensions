@@ -1,0 +1,52 @@
+{
+  "name": "kollyx-lang",
+  "displayName": "Kollyx (.klx) — Academic Build & Formal Verification",
+  "description": "Syntax highlighting, embedded LaTeX injection, bracket matching, and snippets for Kollyx (.klx) declarative academic pipelines.",
+  "version": "0.1.0",
+  "publisher": "kollyx",
+  "license": "MIT",
+  "icon": "icons/kollyx-logo.png",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "kollyx",
+        "aliases": [
+          "Kollyx",
+          "klx",
+          "Kollyx DSL"
+        ],
+        "extensions": [
+          ".klx"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/kollyx.svg",
+          "dark": "./icons/kollyx.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "kollyx",
+        "scopeName": "source.klx",
+        "path": "./syntaxes/kollyx.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.latex.klx": "latex"
+        }
+      }
+    ],
+    "snippets": [
+      {
+        "language": "kollyx",
+        "path": "./snippets/kollyx.code-snippets"
+      }
+    ]
+  }
+}

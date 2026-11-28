@@ -1,0 +1,11 @@
+id = "kollyx"
+name = "Kollyx (.klx)"
+version = "0.1.0"
+schema_version = 1
+authors = ["Kollyx Team"]
+description = "Syntax highlighting, embedded LaTeX injection, and bracket matching for Kollyx (.klx) academic build and formal verification specifications."
+repository = "https://github.com/kollyx-lang/kollyx"
+
+[grammars.kollyx]
+repository = "https://github.com/kollyx-lang/tree-sitter-kollyx"
+rev = "main"

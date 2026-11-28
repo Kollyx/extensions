@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>name</key>
+  <string>Kollyx (.klx)</string>
+  <key>description</key>
+  <string>Syntax highlighting for Kollyx (.klx) academic build, theorem verification, and symbolic CAS files in JetBrains IDEs (RustRover, IntelliJ IDEA, CLion).</string>
+  <key>uuid</key>
+  <string>4B4F4C4C-5958-4B4C-5830-303130303031</string>
+</dict>
+</plist>

@@ -1,0 +1,104 @@
+{
+  "Kollyx Paper Target": {
+    "prefix": "paper",
+    "body": [
+      "paper ${1:main_manuscript} {",
+      "    title: \"${2:Title of the Manuscript}\";",
+      "    authors: @authors;",
+      "    inputs: [\"src/01_intro.tex\"];",
+      "    prelude: [global];",
+      "    bibliography: ${3:refs};",
+      "    formal: ${4:lean_proofs};",
+      "    journal: ${5|ams,arxiv,ieee,abnt,llncs,institutional|};",
+      "    outputs: [pdf, web-paper];",
+      "}"
+    ],
+    "description": "Declare a Kollyx paper compilation target"
+  },
+  "Kollyx Sources Block": {
+    "prefix": "sources",
+    "body": [
+      "sources ${1:refs} {",
+      "    ${2:scholze12} = arxiv:${3:1111.4914v1} || \"https://arxiv.org/abs/${3:1111.4914v1}\"",
+      "                !retry(3)",
+      "                !pin",
+      "                !bib(\"generated/refs.bib\");",
+      "}"
+    ],
+    "description": "Declare a reproducible scientific sources block (arxiv, doi, isbn, hal, oeis)"
+  },
+  "Kollyx Multi-Prover @formal Block": {
+    "prefix": "@formal",
+    "body": [
+      "@formal ${1:lean_proofs} {",
+      "    prover: \"${2|lean4,coq,rocq,isabelle|}\";",
+      "    toolchain: \"leanprover/lean4:v4.14.0\";",
+      "    repo: \"https://github.com/leanprover-community/mathlib4\";",
+      "    rev: \"main\";",
+      "    bindings: {",
+      "        \"${3:thm:main}\": {",
+      "            decl: \"${4:Namespace.theorem_name}\";",
+      "            prover: \"${2|lean4,coq,rocq,isabelle|}\";",
+      "            status: \"${5|verified,axiom-dependent,contains sorry/Admitted|}\";",
+      "        };",
+      "    };",
+      "}"
+    ],
+    "description": "Declare a multi-prover formal verification block (Lean 4, Coq/Rocq, Isabelle/HOL)"
+  },
+  "Kollyx Symbolic CAS @verify Block": {
+    "prefix": "@verify",
+    "body": [
+      "@verify ${1:symbolic_checks} {",
+      "    identity ${2:algebraic_id} {",
+      "        lhs: \"${3:(a + b)^2}\";",
+      "        rhs: \"${4:a^2 + 2*a*b + b^2}\";",
+      "        vars: [\"a\", \"b\"];",
+      "        domain: 1..=8;",
+      "    }",
+      "    series ${5:catalan_oeis} {",
+      "        formula: \"binomial(2 * n, n) / (n + 1)\";",
+      "        var: \"n\";",
+      "        oeis: oeis:A000108;",
+      "        terms: 10;",
+      "    }",
+      "}"
+    ],
+    "description": "Declare a compile-time symbolic CAS verification block (@verify)"
+  },
+  "Kollyx Slides 16:9 Target": {
+    "prefix": "slides",
+    "body": [
+      "slides ${1:seminar_talk} {",
+      "    from: ${2:main_manuscript};",
+      "    title: \"${3:Presentation Title}\";",
+      "    theme: \"metropolis\";",
+      "    aspect_ratio: \"16:9\";",
+      "    include_envs: [\"definition\", \"lemma\", \"theorem\", \"corollary\", \"equation\"];",
+      "    outputs: [pdf, web-paper];",
+      "    out_file: \"dist/slides/${1:seminar_talk}\";",
+      "}"
+    ],
+    "description": "Declare an automated 16:9 Beamer PDF & HTML presentation target"
+  },
+  "Kollyx Exam Variants Target": {
+    "prefix": "exam",
+    "body": [
+      "for variant_id in 1..=${1:4} {",
+      "    exam ${2:midterm_v} {",
+      "        seed: 20261128 + variant_id;",
+      "        bank: \"${3:exams/question_bank.tex}\";",
+      "        pick: ${4:5};",
+      "        shuffle_questions: true;",
+      "        shuffle_choices: true;",
+      "        include_solutions: cli.solutions;",
+      "        omr_sheet: true;",
+      "        answer_key: \"dist/exams/answer_key\";",
+      "        journal: abnt;",
+      "        out_file: \"dist/exams/midterm_variant_\" + variant_id + \".pdf\";",
+      "    }",
+      "}"
+    ],
+    "description": "Declare a deterministic multi-variant exam generator with OMR sheet and answer key"
+  }
+}
