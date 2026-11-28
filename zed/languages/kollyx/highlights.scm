@@ -61,6 +61,11 @@
 ((identifier) @constant.builtin
   (#match? @constant.builtin "^(ams|arxiv|ieee|abnt|llncs|institutional|pdf|web-paper|lean4|coq|rocq|isabelle)$"))
 
+; Package Imports (`import "pkg:..."`)
+(import_stmt
+  path: (string_literal) @string.special.path
+  (#match? @string.special.path "^\"pkg:"))
+
 ; Literals
 (string_literal) @string
 (raw_tex_block) @string.special

@@ -64,6 +64,19 @@
     "directives-and-targets": {
       "patterns": [
         {
+          "match": "\\b(import)\\s+(\")(pkg)(:)([A-Za-z0-9_-]+)(\")(?:\\s+(as)\\s+([A-Za-z_][A-Za-z0-9_-]*))?",
+          "captures": {
+            "1": { "name": "keyword.control.import.klx" },
+            "2": { "name": "punctuation.definition.string.begin.klx" },
+            "3": { "name": "entity.name.namespace.package.klx" },
+            "4": { "name": "punctuation.separator.package.klx" },
+            "5": { "name": "entity.name.type.package.klx" },
+            "6": { "name": "punctuation.definition.string.end.klx" },
+            "7": { "name": "keyword.control.as.klx" },
+            "8": { "name": "entity.name.namespace.alias.klx" }
+          }
+        },
+        {
           "match": "\\b(import)\\b",
           "name": "keyword.control.import.klx"
         },
@@ -141,7 +154,7 @@
     "source-modifiers": {
       "patterns": [
         {
-          "match": "(!)(retry|sha256|bib|pin)\\b",
+          "match": "(!)(retry|sha256|blake3|bib|pin)\\b",
           "captures": {
             "1": { "name": "keyword.operator.modifier.klx" },
             "2": { "name": "support.function.modifier.klx" }
@@ -189,6 +202,22 @@
       "begin": "\"",
       "end": "\"",
       "patterns": [
+        {
+          "name": "entity.name.tag.theorem.klx",
+          "match": "\\b(thm|lem|prop|cor|def|eq):[A-Za-z0-9_.-]+"
+        },
+        {
+          "name": "support.constant.status.verified.klx",
+          "match": "\\bverified\\b"
+        },
+        {
+          "name": "invalid.deprecated.status.klx",
+          "match": "\\b(axiom-dependent|sorry|Admitted)\\b"
+        },
+        {
+          "name": "support.function.latex.macro.klx",
+          "match": "\\\\[A-Za-z@]+"
+        },
         {
           "name": "constant.character.escape.klx",
           "match": "\\\\."

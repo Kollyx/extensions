@@ -1,0 +1,22 @@
+<idea-plugin>
+    <id>dev.kollyx.jetbrains</id>
+    <name>Kollyx (.klx)</name>
+    <vendor email="support@kollyx.dev" url="https://github.com/kollyx/kollyx">Kollyx</vendor>
+
+    <description><![CDATA[
+    Official syntax highlighting, embedded LaTeX prelude support, scientific provider URIs
+    (<code>arxiv:</code>, <code>doi:</code>, <code>isbn:</code>, <code>hal:</code>, <code>oeis:</code>),
+    and formal verification (<code>@formal</code> / <code>@verify</code>) support for Kollyx (<code>.klx</code>).
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.jetbrains.plugins.textmate</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType
+            name="Kollyx"
+            extensions="klx"
+            implementationClass="com.intellij.openapi.fileTypes.impl.AbstractFileType"
+            fieldName="INSTANCE"/>
+    </extensions>
+</idea-plugin>

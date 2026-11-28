@@ -9,8 +9,9 @@ Official language support for **Kollyx (`.klx`)**, a declarative academic build 
 - **Full `.klx` Syntax Highlighting**:
   - **Targets & Directives**: `import`, `as`, `prelude`, `sources`, `paper`, `extract`, `anthology`, `slides`, `exam`
   - **Formal Proof & Symbolic CAS Blocks**: `@formal`, `@verify`, `@check_eq`, `@variable`
-  - **Nested Blocks**: `variant`, `glossary`, `web`, `bindings`, `identity`, `series`, `matrix`, `units`
-  - **Scientific Providers & Modifiers**: `arxiv:`, `doi:`, `isbn:`, `hal:`, `oeis:` with `!retry(n)`, `!sha256("...")`, `!bib("...")`, and `!pin`
+  - **Nested Blocks**: `variant`, `glossary`, `web`, `bindings`, `identity`, `series`, `matrix`, `units`, `siunitx`
+  - **Package Imports & Formal Verification**: `import "pkg:..."`, theorem labels (`thm:`, `lem:`, `prop:`, `cor:`, `def:`, `eq:`), and statuses (`verified`, `axiom-dependent`, `sorry`, `Admitted`)
+  - **Scientific Providers & Modifiers**: `arxiv:`, `doi:`, `isbn:`, `hal:`, `oeis:` with `!retry(n)`, `!sha256("...")`, `!blake3("...")`, `!bib("...")`, and `!pin`
   - **Control Flow & CLI Flags**: `for`, `in`, `if`, `else`, ranges (`1..=4`), `cli.anonymize`, `cli.solutions`, `cli.locked`
   - **Unified Line & Nested Block Comments**: `// ...`, `# ...`, `% ...`, nested `/* ... /* ... */ ... */`, and `<!-- ... -->`
 - **Embedded LaTeX Highlighting**:
@@ -30,6 +31,7 @@ Official language support for **Kollyx (`.klx`)**, a declarative academic build 
 ## 📄 Example `kollyx.klx`
 
 ```klx
+import "pkg:algebra" as alg;
 import "./shared/macros.klx" as shared;
 
 @project_year = 2026;
@@ -73,6 +75,7 @@ prelude global ```tex
 sources refs {
     scholze12 = arxiv:1111.4914v1 || "https://arxiv.org/abs/1111.4914v1"
                 !retry(3)
+                !blake3("af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262")
                 !pin
                 !bib("generated/refs.bib");
 }
@@ -102,3 +105,4 @@ paper main_manuscript {
 | `kollyx lint --fix` | Run academic, mathematical rigor, and LaTeX typography linter with auto-fix |
 | `kollyx check` | Verify citations, references, notation conflicts, `@verify` CAS, and `@formal` proofs |
 | `kollyx graph` | Export the static theorem dependency DAG in Mermaid, Graphviz DOT, or JSON |
+| `kollyx lsp` | Start the Language Server for `import "pkg:..."` macro autocomplete, diagnostics, and hover |

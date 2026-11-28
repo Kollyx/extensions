@@ -1,0 +1,3 @@
+- The since-build='241' is lower than the target IntelliJ Platform major version: '243'.
+- The Java configuration specifies targetCompatibility=25 but since-build='241' property requires targetCompatibility='17'.
+- The Java configuration specifies targetCompatibility='25' but IntelliJ Platform '2024.3' requires targetCompatibility='21'.

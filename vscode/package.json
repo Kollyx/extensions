@@ -2,7 +2,7 @@
   "name": "kollyx-lang",
   "displayName": "Kollyx (.klx) — Academic Build & Formal Verification",
   "description": "Syntax highlighting, embedded LaTeX injection, bracket matching, and snippets for Kollyx (.klx) declarative academic pipelines.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "yedawa",
   "license": "MIT",
   "repository": {
