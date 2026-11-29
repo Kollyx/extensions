@@ -18,5 +18,6 @@
             extensions="klx"
             implementationClass="com.intellij.openapi.fileTypes.impl.AbstractFileType"
             fieldName="INSTANCE"/>
+        <fileIconProvider implementation="dev.kollyx.KollyxFileIconProvider"/>
     </extensions>
 </idea-plugin>

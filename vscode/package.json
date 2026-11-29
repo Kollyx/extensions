@@ -2,14 +2,14 @@
   "name": "kollyx-lang",
   "displayName": "Kollyx (.klx) — Academic Build & Formal Verification",
   "description": "Syntax highlighting, embedded LaTeX injection, bracket matching, and snippets for Kollyx (.klx) declarative academic pipelines.",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "publisher": "yedawa",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/kollyx/kollyx"
   },
-  "icon": "icons/kollyx-logo.png",
+  "icon": "icons/brand.png",
   "main": "./extension.js",
   "engines": {
     "vscode": "^1.75.0"
@@ -69,8 +69,8 @@
         ],
         "configuration": "./language-configuration.json",
         "icon": {
-          "light": "./icons/kollyx.svg",
-          "dark": "./icons/kollyx.svg"
+          "light": "./icons/icon-dark.png",
+          "dark": "./icons/icon-light.png"
         }
       }
     ],

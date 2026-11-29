@@ -34,6 +34,7 @@ tasks.named<ProcessResources>("processResources") {
         into("fileTypes")
     }
     from("icons") {
+        include("*.svg")
         into("icons")
     }
     from("kollyx.tmbundle") {
@@ -43,7 +44,7 @@ tasks.named<ProcessResources>("processResources") {
 
 intellijPlatform {
     pluginConfiguration {
-        id = "dev.kollyx.jetbrains"
+        id = "dev.kollyx.yedawa"
         name = providers.gradleProperty("pluginName")
         version = providers.gradleProperty("pluginVersion")
         description = """
