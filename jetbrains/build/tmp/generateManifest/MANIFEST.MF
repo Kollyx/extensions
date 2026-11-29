@@ -1,5 +1,5 @@
 Created-By: Gradle 9.0.0
-Version: 0.1.1
+Version: 0.1.2
 Build-JVM: 25.0.2 (Eclipse Adoptium 25.0.2+10-LTS)
 Build-OS: Windows 11 10.0 amd64
 Build-Plugin: IntelliJ Platform Gradle Plugin

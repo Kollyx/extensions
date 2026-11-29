@@ -3,8 +3,8 @@
   <change-notes><![CDATA[<ul>
   <li>Initial release: <code>.klx</code> FileType, TextMate bundle with embedded LaTeX highlighting, <code>import "pkg:..."</code>, theorem labels/statuses, <code>@formal</code> / <code>@verify</code> CAS, and <code>!blake3</code> modifier.</li>
 </ul>]]></change-notes>
-  <version>0.1.1</version>
-  <id>dev.kollyx.jetbrains</id>
+  <version>0.1.2</version>
+  <id>dev.kollyx.yedawa</id>
   <name>Kollyx (.klx)</name>
   <vendor email="support@kollyx.dev" url="https://github.com/kollyx/kollyx">Kollyx</vendor>
   <description><![CDATA[<p>Official language support for <b>Kollyx (<code>.klx</code>)</b>, a declarative academic build system, static theorem DAG analyzer, compile-time symbolic CAS (<code>@verify</code>), multi-prover formal verification bridge (<code>@formal</code> for <b>Lean 4</b>, <b>Coq/Rocq</b>, and <b>Isabelle/HOL</b>), and native 2D LaTeX-to-PDF/HTML typesetting engine.</p>
@@ -21,5 +21,6 @@
   <depends>org.jetbrains.plugins.textmate</depends>
   <extensions defaultExtensionNs="com.intellij">
     <fileType name="Kollyx" extensions="klx" implementationClass="com.intellij.openapi.fileTypes.impl.AbstractFileType" fieldName="INSTANCE" />
+    <fileIconProvider implementation="dev.kollyx.KollyxFileIconProvider" />
   </extensions>
 </idea-plugin>

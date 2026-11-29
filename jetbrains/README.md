@@ -7,6 +7,7 @@ Official **JetBrains** (**RustRover**, **IntelliJ IDEA**, **CLion**) language su
 ## 📦 Build & Installation
 
 ### Build Installable Plugin (`.zip`)
+
 Requires **Java 21+** (uses Gradle 9.0.0 via `gradlew.bat`):
 
 ```powershell
@@ -19,6 +20,7 @@ The distributable plugin archive is generated at:
 Install via **Settings → Plugins → ⚙️ → Install Plugin from Disk...**, or upload to the JetBrains Marketplace.
 
 ### Manual TextMate Bundle Setup
+
 1. Open **Settings (`Ctrl+Alt+S`) → Editor → TextMate Bundles**.
 2. Click **`+`** and select `jetbrains/kollyx.tmbundle`.
 3. Click **Apply**.
@@ -36,7 +38,7 @@ Install via **Settings → Plugins → ⚙️ → Install Plugin from Disk...**,
   - **Control Flow & CLI Flags**: `for`, `in`, `if`, `else`, ranges (`1..=4`), `cli.anonymize`, `cli.solutions`, `cli.locked`
   - **Unified Line & Nested Block Comments**: `// ...`, `# ...`, `% ...`, nested `/* ... /* ... */ ... */`, and `<!-- ... -->`
 - **Embedded LaTeX Highlighting**:
-  - Full LaTeX syntax highlighting inside ```` ```tex ... ``` ```` `prelude` blocks via `kollyx.tmbundle`.
+  - Full LaTeX syntax highlighting inside `` ```tex ... ``` `` `prelude` blocks via `kollyx.tmbundle`.
 
 ---
 
@@ -101,6 +103,7 @@ paper main_manuscript {
     formal: lean_proofs;
     outputs: [pdf, web-paper];
 }
+
 ```
 
 ---
@@ -118,3 +121,4 @@ paper main_manuscript {
 | `kollyx check` | Verify citations, references, notation conflicts, `@verify` CAS, and `@formal` proofs |
 | `kollyx graph` | Export the static theorem dependency DAG in Mermaid, Graphviz DOT, or JSON |
 | `kollyx lsp` | Start the Language Server for `import "pkg:..."` macro autocomplete, diagnostics, and hover |
+```
