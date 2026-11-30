@@ -12,10 +12,10 @@
       <option name="HAS_PARENS" value="true" />
       <option name="HAS_STRING_ESCAPES" value="true" />
     </options>
-    <keywords keywords="import;as;prelude;sources;paper;extract;anthology;exam;slides;for;in;if;else;true;false" ignore_case="false" />
-    <keywords2 keywords="@formal;@verify;@check_eq;variant;glossary;web;bindings;identity;series;matrix;units;cli" />
+    <keywords keywords="import;as;prelude;sources;paper;extract;anthology;exam;slides;for;in;if;else;true;false;fn;macro;template;return" ignore_case="false" />
+    <keywords2 keywords="@formal;@verify;@check_eq;@package;package;dependencies;deps;variant;glossary;web;bindings;identity;series;matrix;units;siunitx;cli" />
     <keywords3 keywords="arxiv;doi;isbn;hal;oeis;!retry;!sha256;!blake3;!bib;!pin" />
-    <keywords4 keywords="ams;ieee;abnt;llncs;institutional;pdf;web-paper;lean4;coq;rocq;isabelle;verified;axiom-dependent" />
+    <keywords4 keywords="string;str;int;bool;tex;label;cite;list;map;any;ams;ieee;abnt;llncs;institutional;pdf;web-paper;lean4;coq;rocq;isabelle;verified;axiom-dependent" />
   </highlighting>
   <extensionMap>
     <mapping ext="klx" />

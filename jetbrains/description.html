@@ -1,0 +1,93 @@
+<p>Official language support for <b>Kollyx (<code>.klx</code>)</b>, a declarative academic build system, static theorem DAG analyzer, compile-time symbolic CAS (<code>@verify</code>), multi-prover formal verification bridge (<code>@formal</code> for <b>Lean 4</b>, <b>Coq/Rocq</b>, and <b>Isabelle/HOL</b>), and native 2D LaTeX-to-PDF/HTML typesetting engine.</p>
+<p>Works with <b>IntelliJ IDEA</b>, <b>RustRover</b>, <b>CLion</b>, and other JetBrains IDEs (2024.3 or newer).</p>
+
+<h2>Features</h2>
+<ul>
+  <li><b>Full <code>.klx</code> Syntax Highlighting</b>:
+    <ul>
+      <li><b>Targets &amp; Directives</b>: <code>import</code>, <code>as</code>, <code>prelude</code>, <code>sources</code>, <code>paper</code>, <code>extract</code>, <code>anthology</code>, <code>slides</code>, <code>exam</code></li>
+      <li><b>Formal Proof &amp; Symbolic CAS Blocks</b>: <code>@formal</code>, <code>@verify</code>, <code>@check_eq</code>, <code>@variable</code></li>
+      <li><b>Nested Blocks</b>: <code>variant</code>, <code>glossary</code>, <code>web</code>, <code>bindings</code>, <code>identity</code>, <code>series</code>, <code>matrix</code>, <code>units</code>, <code>siunitx</code></li>
+      <li><b>Package Imports &amp; Formal Verification</b>: <code>import "pkg:..."</code>, theorem labels (<code>thm:</code>, <code>lem:</code>, <code>prop:</code>, <code>cor:</code>, <code>def:</code>, <code>eq:</code>), and statuses (<code>verified</code>, <code>axiom-dependent</code>, <code>sorry</code>, <code>Admitted</code>)</li>
+      <li><b>Scientific Providers &amp; Modifiers</b>: <code>arxiv:</code>, <code>doi:</code>, <code>isbn:</code>, <code>hal:</code>, <code>oeis:</code> with <code>!retry(n)</code>, <code>!sha256("...")</code>, <code>!blake3("...")</code>, <code>!bib("...")</code>, and <code>!pin</code></li>
+      <li><b>Control Flow &amp; CLI Flags</b>: <code>for</code>, <code>in</code>, <code>if</code>, <code>else</code>, ranges (<code>1..=4</code>), <code>cli.anonymize</code>, <code>cli.solutions</code>, <code>cli.locked</code></li>
+      <li><b>Unified Line &amp; Nested Block Comments</b>: <code>// ...</code>, <code># ...</code>, <code>% ...</code>, nested <code>/* ... /* ... */ ... */</code>, and <code>&lt;!-- ... --&gt;</code></li>
+    </ul>
+  </li>
+  <li><b>Embedded LaTeX Highlighting</b>: LaTeX syntax highlighting inside <code>```tex ... ```</code> <code>prelude</code> blocks.</li>
+  <li><b>Custom <code>.klx</code> File Icons</b>: Light and Dark vector icons for the Project view and editor tabs.</li>
+</ul>
+
+<h2>Example <code>kollyx.klx</code></h2>
+<pre><code>import "pkg:algebra" as alg;
+import "./shared/macros.klx" as shared;
+
+@project_year = 2026;
+@authors = ["C. Almeida", "E. Noether"];
+@journals = [ams, arxiv, ieee, abnt];
+
+prelude global ```tex
+\newcommand{\Spec}{\operatorname{Spec}} % Prime spectrum of a commutative ring
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert} % Non-Archimedean Banach norm
+```
+
+@formal lean_proofs {
+    prover: "lean4";
+    toolchain: "leanprover/lean4:v4.14.0";
+    repo: "https://github.com/leanprover-community/mathlib4";
+    rev: "main";
+    bindings: {
+        "thm:etale-descent": {
+            decl: "AdicCohomology.Etale.Descent.etale_descent_iso";
+            prover: "lean4";
+            status: "verified";
+        };
+    };
+}
+
+@verify symbolic_checks {
+    identity catalan_recurrence {
+        lhs: "(n + 2) * C(n + 1)";
+        rhs: "(4 * n + 2) * C(n)";
+        vars: ["n"];
+        domain: 0..=8;
+    }
+    series catalan_oeis {
+        formula: "binomial(2 * n, n) / (n + 1)";
+        var: "n";
+        oeis: oeis:A000108;
+        terms: 10;
+    }
+}
+
+sources refs {
+    scholze12 = arxiv:1111.4914v1 || "https://arxiv.org/abs/1111.4914v1"
+                !retry(3)
+                !blake3("af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262")
+                !pin
+                !bib("generated/refs.bib");
+}
+
+paper main_manuscript {
+    title: "Adic Descent and Formal Cohomology";
+    authors: @authors;
+    inputs: ["src/01_intro.tex", "src/02_descent.md", "src/03_applications.tex"];
+    prelude: [global, shared.comm_alg];
+    bibliography: refs;
+    formal: lean_proofs;
+    outputs: [pdf, web-paper];
+}</code></pre>
+
+<h2>Kollyx CLI Quick Reference</h2>
+<table>
+  <tr><th>Command</th><th>Description</th></tr>
+  <tr><td><code>kollyx init &lt;template&gt;</code></td><td>Scaffold a project (<code>paper</code>, <code>thesis</code>, <code>exam</code>, <code>slides</code>) with <code>--journal ams|abnt</code></td></tr>
+  <tr><td><code>kollyx build</code></td><td>Compile <code>.klx</code> targets to native PDF, LaTeX, Beamer 16:9 slides, OMR exams, and HTML</td></tr>
+  <tr><td><code>kollyx watch --serve</code></td><td>Watch <code>.klx</code>, <code>.tex</code>, and <code>.md</code> for sub-15ms incremental rebuilds with SSE Hot-Reload</td></tr>
+  <tr><td><code>kollyx bundle --arxiv</code></td><td>Package a flattened, comment-stripped, static-<code>.bbl</code> <code>.tar.gz</code> for ArXiv upload</td></tr>
+  <tr><td><code>kollyx fmt</code></td><td>Canonically format <code>.klx</code> specs, align <code>.tex</code> <code>align</code>/<code>tabular</code> columns, and sort <code>.bib</code></td></tr>
+  <tr><td><code>kollyx lint --fix</code></td><td>Run academic, mathematical rigor, and LaTeX typography linter with auto-fix</td></tr>
+  <tr><td><code>kollyx check</code></td><td>Verify citations, references, notation conflicts, <code>@verify</code> CAS, and <code>@formal</code> proofs</td></tr>
+  <tr><td><code>kollyx graph</code></td><td>Export the static theorem dependency DAG in Mermaid, Graphviz DOT, or JSON</td></tr>
+  <tr><td><code>kollyx lsp</code></td><td>Start the Language Server for <code>import "pkg:..."</code> macro autocomplete, diagnostics, and hover</td></tr>
+</table>

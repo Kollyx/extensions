@@ -1,35 +1,14 @@
-# Kollyx (`.klx`) for JetBrains IDEs — Academic Build, Theorem Analyzer & Formal Verification
+# Kollyx (`.klx`) — Academic Build, Theorem Analyzer & Formal Verification
 
-Official **JetBrains** (**RustRover**, **IntelliJ IDEA**, **CLion**) language support for **Kollyx (`.klx`)**, a declarative academic build system, static theorem DAG analyzer, compile-time symbolic CAS (`@verify`), multi-prover formal verification bridge (`@formal` for **Lean 4**, **Coq/Rocq**, and **Isabelle/HOL**), and native 2D LaTeX-to-PDF/HTML typesetting engine.
+Official language support for **Kollyx (`.klx`)**, a declarative academic build system, static theorem DAG analyzer, compile-time symbolic CAS (`@verify`), multi-prover formal verification bridge (`@formal` for **Lean 4**, **Coq/Rocq**, and **Isabelle/HOL**), and native 2D LaTeX-to-PDF/HTML typesetting engine.
 
----
-
-## 📦 Build & Installation
-
-### Build Installable Plugin (`.zip`)
-
-Requires **Java 21+** (uses Gradle 9.0.0 via `gradlew.bat`):
-
-```powershell
-.\gradlew.bat buildPlugin
-```
-
-The distributable plugin archive is generated at:
-`build/distributions/kollyx-jetbrains-0.1.0.zip`
-
-Install via **Settings → Plugins → ⚙️ → Install Plugin from Disk...**, or upload to the JetBrains Marketplace.
-
-### Manual TextMate Bundle Setup
-
-1. Open **Settings (`Ctrl+Alt+S`) → Editor → TextMate Bundles**.
-2. Click **`+`** and select `jetbrains/kollyx.tmbundle`.
-3. Click **Apply**.
+Works with **IntelliJ IDEA**, **RustRover**, **CLion**, and other JetBrains IDEs (2024.3 or newer).
 
 ---
 
 ## ✨ Features
 
-- **Full `.klx` Syntax Highlighting** (`Kollyx.xml` & `kollyx.tmbundle`):
+- **Full `.klx` Syntax Highlighting**:
   - **Targets & Directives**: `import`, `as`, `prelude`, `sources`, `paper`, `extract`, `anthology`, `slides`, `exam`
   - **Formal Proof & Symbolic CAS Blocks**: `@formal`, `@verify`, `@check_eq`, `@variable`
   - **Nested Blocks**: `variant`, `glossary`, `web`, `bindings`, `identity`, `series`, `matrix`, `units`, `siunitx`
@@ -38,7 +17,9 @@ Install via **Settings → Plugins → ⚙️ → Install Plugin from Disk...**,
   - **Control Flow & CLI Flags**: `for`, `in`, `if`, `else`, ranges (`1..=4`), `cli.anonymize`, `cli.solutions`, `cli.locked`
   - **Unified Line & Nested Block Comments**: `// ...`, `# ...`, `% ...`, nested `/* ... /* ... */ ... */`, and `<!-- ... -->`
 - **Embedded LaTeX Highlighting**:
-  - Full LaTeX syntax highlighting inside `` ```tex ... ``` `` `prelude` blocks via `kollyx.tmbundle`.
+  - LaTeX syntax highlighting inside ```` ```tex ... ``` ```` `prelude` blocks.
+- **Custom `.klx` File Icons**:
+  - Light and Dark vector icons for the Project view and editor tabs.
 
 ---
 
@@ -103,7 +84,6 @@ paper main_manuscript {
     formal: lean_proofs;
     outputs: [pdf, web-paper];
 }
-
 ```
 
 ---
@@ -121,4 +101,3 @@ paper main_manuscript {
 | `kollyx check` | Verify citations, references, notation conflicts, `@verify` CAS, and `@formal` proofs |
 | `kollyx graph` | Export the static theorem dependency DAG in Mermaid, Graphviz DOT, or JSON |
 | `kollyx lsp` | Start the Language Server for `import "pkg:..."` macro autocomplete, diagnostics, and hover |
-```

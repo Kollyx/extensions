@@ -1,0 +1,466 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Kollyx",
+  "scopeName": "source.klx",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#template-declaration" },
+    { "include": "#raw-tex-block" },
+    { "include": "#function-declaration" },
+    { "include": "#directives-and-targets" },
+    { "include": "#at-blocks-and-vars" },
+    { "include": "#control-flow" },
+    { "include": "#nested-blocks" },
+    { "include": "#provider-uris" },
+    { "include": "#source-modifiers" },
+    { "include": "#cli-flags" },
+    { "include": "#calls" },
+    { "include": "#builtin-presets-and-constants" },
+    { "include": "#property-keys" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#operators" },
+    { "include": "#punctuation" }
+  ],
+  "injections": {
+    "L:meta.embedded.template.klx": {
+      "patterns": [
+        { "include": "#template-placeholders" }
+      ]
+    }
+  },
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "include": "#doc-block-comment" },
+        { "include": "#block-comment" },
+        {
+          "name": "comment.block.html.klx",
+          "begin": "<!--",
+          "end": "-->"
+        },
+        {
+          "name": "comment.line.documentation.klx",
+          "match": "(///(?!/)|//!).*$"
+        },
+        {
+          "name": "comment.line.double-slash.klx",
+          "match": "(//|#).*$"
+        },
+        {
+          "name": "comment.line.percentage.klx",
+          "match": "%.*$"
+        }
+      ]
+    },
+    "doc-block-comment": {
+      "name": "comment.block.documentation.klx",
+      "begin": "/\\*\\*(?![*/])",
+      "end": "\\*/",
+      "patterns": [
+        { "include": "#block-comment" }
+      ]
+    },
+    "block-comment": {
+      "name": "comment.block.klx",
+      "begin": "/\\*",
+      "end": "\\*/",
+      "patterns": [
+        { "include": "#block-comment" }
+      ]
+    },
+    "raw-tex-block": {
+      "name": "meta.embedded.block.latex.klx",
+      "begin": "(```)(tex|latex)?",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.raw.begin.klx" },
+        "2": { "name": "entity.name.tag.language.klx" }
+      },
+      "end": "(```)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.raw.end.klx" }
+      },
+      "contentName": "text.tex.latex",
+      "patterns": [
+        { "include": "text.tex.latex" }
+      ]
+    },
+    "template-declaration": {
+      "name": "meta.declaration.template.klx",
+      "begin": "(?<![A-Za-z0-9_.-])(template)\\s+([A-Za-z_][A-Za-z0-9_-]*)",
+      "beginCaptures": {
+        "1": { "name": "storage.type.function.template.klx" },
+        "2": { "name": "entity.name.function.template.klx" }
+      },
+      "end": "(?<=```)|(?=[{};])",
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#parameter-list" },
+        { "include": "#template-body" }
+      ]
+    },
+    "template-body": {
+      "name": "meta.embedded.template.klx",
+      "begin": "(```)(tex|latex)?",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.raw.begin.klx" },
+        "2": { "name": "entity.name.tag.language.klx" }
+      },
+      "end": "(```)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.raw.end.klx" }
+      },
+      "contentName": "text.tex.latex",
+      "patterns": [
+        { "include": "#template-placeholders" },
+        { "include": "text.tex.latex" }
+      ]
+    },
+    "template-placeholders": {
+      "patterns": [
+        {
+          "name": "meta.placeholder.block.klx",
+          "match": "(\\{\\{)\\s*(#(?:if|each))\\s+([A-Za-z_][A-Za-z0-9_-]*)(?:\\s+(as)\\s+([A-Za-z_][A-Za-z0-9_-]*))?\\s*(\\}\\})",
+          "captures": {
+            "1": { "name": "punctuation.definition.placeholder.begin.klx" },
+            "2": { "name": "keyword.control.template.klx" },
+            "3": { "name": "variable.parameter.placeholder.klx" },
+            "4": { "name": "keyword.control.as.klx" },
+            "5": { "name": "variable.parameter.placeholder.klx" },
+            "6": { "name": "punctuation.definition.placeholder.end.klx" }
+          }
+        },
+        {
+          "name": "meta.placeholder.block.klx",
+          "match": "(\\{\\{)\\s*(/(?:if|each)|else)\\s*(\\}\\})",
+          "captures": {
+            "1": { "name": "punctuation.definition.placeholder.begin.klx" },
+            "2": { "name": "keyword.control.template.klx" },
+            "3": { "name": "punctuation.definition.placeholder.end.klx" }
+          }
+        },
+        {
+          "name": "meta.placeholder.klx",
+          "match": "(\\{\\{)\\s*([A-Za-z_][A-Za-z0-9_.-]*)\\s*(\\}\\})",
+          "captures": {
+            "1": { "name": "punctuation.definition.placeholder.begin.klx" },
+            "2": { "name": "variable.parameter.placeholder.klx" },
+            "3": { "name": "punctuation.definition.placeholder.end.klx" }
+          }
+        }
+      ]
+    },
+    "function-declaration": {
+      "name": "meta.declaration.function.klx",
+      "begin": "(?<![A-Za-z0-9_.-])(fn|macro)\\s+([A-Za-z_][A-Za-z0-9_-]*)",
+      "beginCaptures": {
+        "1": { "name": "storage.type.function.klx" },
+        "2": { "name": "entity.name.function.klx" }
+      },
+      "end": "(?<=\\))|(?=[{};])",
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#parameter-list" }
+      ]
+    },
+    "parameter-list": {
+      "name": "meta.parameters.klx",
+      "begin": "\\(",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.parameters.begin.klx" }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.parameters.end.klx" }
+      },
+      "patterns": [
+        { "include": "#comments" },
+        {
+          "begin": ":",
+          "beginCaptures": {
+            "0": { "name": "punctuation.separator.type.klx" }
+          },
+          "end": "(?=[,)=])",
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#types" }
+          ]
+        },
+        {
+          "begin": "=",
+          "beginCaptures": {
+            "0": { "name": "keyword.operator.assignment.klx" }
+          },
+          "end": "(?=[,)])",
+          "patterns": [
+            { "include": "#expression" }
+          ]
+        },
+        {
+          "name": "variable.parameter.klx",
+          "match": "[A-Za-z_][A-Za-z0-9_-]*"
+        },
+        { "include": "#punctuation" }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "support.type.primitive.klx",
+          "match": "(?<![A-Za-z0-9_-])(string|str|int|bool|tex|label|cite|list|map|any)(?![A-Za-z0-9_-])"
+        },
+        {
+          "name": "punctuation.definition.typeparameters.klx",
+          "match": "[<>]"
+        },
+        {
+          "name": "keyword.operator.optional.klx",
+          "match": "\\?"
+        }
+      ]
+    },
+    "expression": {
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#raw-tex-block" },
+        {
+          "begin": "\\[",
+          "end": "\\]",
+          "patterns": [
+            { "include": "#expression" }
+          ]
+        },
+        {
+          "begin": "\\(",
+          "end": "\\)",
+          "patterns": [
+            { "include": "#expression" }
+          ]
+        },
+        { "include": "#at-blocks-and-vars" },
+        { "include": "#provider-uris" },
+        { "include": "#cli-flags" },
+        { "include": "#calls" },
+        { "include": "#builtin-presets-and-constants" },
+        { "include": "#property-keys" },
+        { "include": "#strings" },
+        { "include": "#numbers" },
+        { "include": "#operators" },
+        { "include": "#punctuation" }
+      ]
+    },
+    "directives-and-targets": {
+      "patterns": [
+        {
+          "match": "\\b(import)\\s+(\")(pkg)(:)([A-Za-z0-9_-]+)(?:(@)([^/\"]+))?(?:(/)([^\"]*))?(\")(?:\\s+(as)\\s+([A-Za-z_][A-Za-z0-9_-]*))?",
+          "captures": {
+            "1": { "name": "keyword.control.import.klx" },
+            "2": { "name": "punctuation.definition.string.begin.klx" },
+            "3": { "name": "entity.name.namespace.package.klx" },
+            "4": { "name": "punctuation.separator.package.klx" },
+            "5": { "name": "entity.name.type.package.klx" },
+            "6": { "name": "punctuation.separator.version.klx" },
+            "7": { "name": "constant.numeric.version.klx" },
+            "8": { "name": "punctuation.separator.path.klx" },
+            "9": { "name": "string.unquoted.path.package.klx" },
+            "10": { "name": "punctuation.definition.string.end.klx" },
+            "11": { "name": "keyword.control.as.klx" },
+            "12": { "name": "entity.name.namespace.alias.klx" }
+          }
+        },
+        {
+          "match": "\\b(import)\\b",
+          "name": "keyword.control.import.klx"
+        },
+        {
+          "match": "\\b(as)\\b",
+          "name": "keyword.control.as.klx"
+        },
+        {
+          "match": "\\b(prelude|sources|paper|extract|anthology|exam|slides)\\b\\s+([A-Za-z_][A-Za-z0-9_-]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.target.klx" },
+            "2": { "name": "entity.name.type.target.klx" }
+          }
+        },
+        {
+          "match": "\\b(prelude|sources|paper|extract|anthology|exam|slides)\\b(?!\\s*:)",
+          "name": "keyword.declaration.target.klx"
+        }
+      ]
+    },
+    "at-blocks-and-vars": {
+      "patterns": [
+        {
+          "match": "(@(?:formal|verify|check_eq|package))(?![A-Za-z0-9_.-])\\s+([A-Za-z_][A-Za-z0-9_-]*)",
+          "captures": {
+            "1": { "name": "keyword.other.attribute.klx" },
+            "2": { "name": "entity.name.function.suite.klx" }
+          }
+        },
+        {
+          "match": "(@(?:formal|verify|check_eq|package))(?![A-Za-z0-9_.-])",
+          "name": "keyword.other.attribute.klx"
+        },
+        {
+          "match": "(@[A-Za-z_][A-Za-z0-9_.-]*)",
+          "name": "variable.other.global.klx"
+        }
+      ]
+    },
+    "control-flow": {
+      "patterns": [
+        {
+          "match": "\\b(for|in|if|else)\\b",
+          "name": "keyword.control.flow.klx"
+        },
+        {
+          "match": "(?<![A-Za-z0-9_.-])return(?![A-Za-z0-9_-])(?!\\s*:)",
+          "name": "keyword.control.return.klx"
+        }
+      ]
+    },
+    "nested-blocks": {
+      "patterns": [
+        {
+          "match": "(?<![A-Za-z0-9_.-])(package|verify|check_eq)(?:\\s+([A-Za-z_][A-Za-z0-9_-]*))?(?=\\s*\\{)",
+          "captures": {
+            "1": { "name": "storage.type.block.klx" },
+            "2": { "name": "entity.name.section.block.klx" }
+          }
+        },
+        {
+          "match": "(?<![A-Za-z0-9_.-])(dependencies|deps)(?=\\s*\\{)",
+          "name": "storage.type.block.klx"
+        },
+        {
+          "match": "\\b(variant|glossary|web|identity|series|matrix|units|siunitx)\\b\\s+([A-Za-z_][A-Za-z0-9_-]*)(?=\\s*\\{)",
+          "captures": {
+            "1": { "name": "storage.type.block.klx" },
+            "2": { "name": "entity.name.section.block.klx" }
+          }
+        },
+        {
+          "match": "\\b(variant|glossary|web|identity|series|matrix|units|siunitx)\\b(?=\\s*\\{)",
+          "name": "storage.type.block.klx"
+        }
+      ]
+    },
+    "provider-uris": {
+      "patterns": [
+        {
+          "match": "\\b(arxiv|doi|isbn|hal|oeis)(:)([A-Za-z0-9./_()\\-:]+)",
+          "captures": {
+            "1": { "name": "entity.name.namespace.provider.klx" },
+            "2": { "name": "punctuation.separator.provider.klx" },
+            "3": { "name": "string.unquoted.uri.provider.klx" }
+          }
+        }
+      ]
+    },
+    "source-modifiers": {
+      "patterns": [
+        {
+          "match": "(!)(retry|sha256|blake3|bib|pin)\\b",
+          "captures": {
+            "1": { "name": "keyword.operator.modifier.klx" },
+            "2": { "name": "support.function.modifier.klx" }
+          }
+        }
+      ]
+    },
+    "cli-flags": {
+      "patterns": [
+        {
+          "match": "\\b(cli)(\\.)([A-Za-z_][A-Za-z0-9_-]*)",
+          "captures": {
+            "1": { "name": "variable.language.cli.klx" },
+            "2": { "name": "punctuation.accessor.klx" },
+            "3": { "name": "variable.other.property.cli.klx" }
+          }
+        }
+      ]
+    },
+    "calls": {
+      "patterns": [
+        {
+          "match": "(?<![A-Za-z0-9_@.-])((?:[A-Za-z_][A-Za-z0-9_-]*\\.)*)([A-Za-z_][A-Za-z0-9_-]*)(?=\\s*\\()",
+          "captures": {
+            "1": { "name": "entity.name.namespace.alias.klx" },
+            "2": { "name": "entity.name.function.call.klx" }
+          }
+        }
+      ]
+    },
+    "builtin-presets-and-constants": {
+      "patterns": [
+        {
+          "match": "\\b(true|false)\\b",
+          "name": "constant.language.boolean.klx"
+        },
+        {
+          "match": "\\b(ams|arxiv|ieee|abnt|llncs|institutional|pdf|web-paper|lean4|coq|rocq|isabelle)\\b",
+          "name": "support.constant.preset.klx"
+        }
+      ]
+    },
+    "property-keys": {
+      "patterns": [
+        {
+          "match": "\\b([A-Za-z_][A-Za-z0-9_-]*)\\s*(:)",
+          "captures": {
+            "1": { "name": "variable.other.member.key.klx" },
+            "2": { "name": "punctuation.separator.key-value.klx" }
+          }
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.klx",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "entity.name.tag.theorem.klx",
+          "match": "\\b(thm|lem|prop|cor|def|eq):[A-Za-z0-9_.-]+"
+        },
+        {
+          "name": "support.constant.status.verified.klx",
+          "match": "\\bverified\\b"
+        },
+        {
+          "name": "invalid.deprecated.status.klx",
+          "match": "\\b(axiom-dependent|sorry|Admitted)\\b"
+        },
+        {
+          "name": "support.function.latex.macro.klx",
+          "match": "\\\\[A-Za-z@]+"
+        },
+        {
+          "name": "constant.character.escape.klx",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric.integer.klx",
+      "match": "\\b-?[0-9]+\\b"
+    },
+    "operators": {
+      "name": "keyword.operator.klx",
+      "match": "(\\.\\.=|\\.\\.|\\|\\||&&|==|!=|=|\\+|-|<|>)"
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.terminator.statement.klx",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.separator.comma.klx",
+          "match": ","
+        }
+      ]
+    }
+  }
+}

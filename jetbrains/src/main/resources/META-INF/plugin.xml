@@ -13,11 +13,8 @@
     <depends>org.jetbrains.plugins.textmate</depends>
 
     <extensions defaultExtensionNs="com.intellij">
-        <fileType
-            name="Kollyx"
-            extensions="klx"
-            implementationClass="com.intellij.openapi.fileTypes.impl.AbstractFileType"
-            fieldName="INSTANCE"/>
+        <!-- No custom fileType for .klx: it would take the extension away from TextMate highlighting. -->
+        <textmate.bundleProvider implementation="dev.kollyx.KollyxTextMateBundleProvider"/>
         <fileIconProvider implementation="dev.kollyx.KollyxFileIconProvider"/>
     </extensions>
 </idea-plugin>

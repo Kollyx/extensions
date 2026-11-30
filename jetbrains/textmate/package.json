@@ -1,0 +1,25 @@
+{
+  "name": "kollyx-textmate",
+  "version": "1.0.0",
+  "contributes": {
+    "languages": [
+      {
+        "id": "kollyx",
+        "aliases": ["Kollyx"],
+        "extensions": [".klx"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "kollyx",
+        "scopeName": "source.klx",
+        "path": "./syntaxes/kollyx.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.latex.klx": "latex",
+          "meta.embedded.template.klx": "latex"
+        }
+      }
+    ]
+  }
+}
